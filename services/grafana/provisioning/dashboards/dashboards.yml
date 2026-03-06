@@ -1,0 +1,18 @@
+# =============================================================================
+# dashboards.yml — Grafana dashboard provisioning config
+# This tells Grafana to load dashboards from the /dashboards folder.
+# Drop any .json dashboard export into services/grafana/dashboards/ and
+# it will be available in Grafana automatically on next restart.
+# =============================================================================
+
+apiVersion: 1
+
+providers:
+  - name: 'default'
+    orgId: 1
+    type: file
+    disableDeletion: false
+    updateIntervalSeconds: 30
+    allowUiUpdates: true
+    options:
+      path: /var/lib/grafana/dashboards

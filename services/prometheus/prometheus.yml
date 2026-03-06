@@ -1,0 +1,46 @@
+# =============================================================================
+# prometheus.yml — Prometheus scrape configuration
+# Mount: ./services/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
+# =============================================================================
+
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  scrape_timeout: 10s
+  external_labels:
+    monitor: 'devops-stack'
+
+# ── Alerting ──────────────────────────────────────────────────────────────────
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: []   # Add Alertmanager here when needed
+
+# ── Scrape Jobs ───────────────────────────────────────────────────────────────
+scrape_configs:
+
+  # Prometheus itself
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+
+  # Host metrics via Node Exporter
+  - job_name: 'node-exporter'
+    static_configs:
+      - targets: ['node-exporter:9100']
+
+  # Container metrics via cAdvisor
+  - job_name: 'cadvisor'
+    static_configs:
+      - targets: ['cadvisor:8080']
+
+  # Jenkins metrics (requires Prometheus plugin to be installed)
+  - job_name: 'jenkins'
+    metrics_path: /prometheus
+    static_configs:
+      - targets: ['jenkins:8080']
+
+  # Traefik metrics (Traefik exposes Prometheus natively on :8080/metrics)
+  - job_name: 'traefik'
+    static_configs:
+      - targets: ['traefik:8080']

@@ -1,0 +1,15 @@
+# =============================================================================
+# datasources.yml — Grafana automatic datasource provisioning
+# Mount: ./services/grafana/provisioning/datasources/datasources.yml
+#        → /etc/grafana/provisioning/datasources/datasources.yml
+# =============================================================================
+
+apiVersion: 1
+
+datasources:
+  - name: Prometheus
+    type: prometheus
+    access: proxy
+    url: http://prometheus:9090
+    isDefault: true
+    editable: false
